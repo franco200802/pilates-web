@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilates Flow | Estudio de Movimiento</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .float-wa {
+            position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px;
+            background-color: #25d366; color: #FFF; border-radius: 50%;
+            text-align: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 1000; display: flex; align-items: center; justify-content: center;
+            text-decoration: none; transition: all 0.3s ease;
+        }
+        .float-wa:hover { transform: scale(1.1); background-color: #128C7E; }
+        
+        .footer-map iframe { width: 100%; height: 250px; border-radius: 15px; margin-top: 15px; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="location.reload()">Pilates <span>Flow</span></div>
+        <ul class="nav-menu">
+            <li><a onclick="scrollToSection('hero')" class="nav-link">Inicio</a></li>
+            <li><a onclick="scrollToSection('clases')" class="nav-link">Clases</a></li>
+            <li><a onclick="scrollToSection('faq')" class="nav-link">Dudas</a></li>
+            <li><a onclick="scrollToSection('contacto')" class="nav-link">Contacto</a></li>
+        </ul>
+        <div class="cart-icon-container" onclick="toggleCart()">
+            <i class="far fa-calendar-alt" style="font-size: 1.4rem;"></i>
+            <span class="cart-badge" id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <header id="hero" class="hero">
+        <h1>Conecta cuerpo<br>y mente</h1>
+        <p>Un espacio diseñado para encontrar tu equilibrio. Clases personalizadas, grupos reducidos y atención consciente.</p>
+        <button class="btn-main" onclick="scrollToSection('clases')">Ver Horarios</button>
+    </header>
+
+    <section class="section-padding" style="text-align: center; background: white;">
+        <div style="display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto;">
+            <div style="max-width: 250px;">
+                <i class="fas fa-spa" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                <h3>Flexibilidad</h3>
+                <p style="font-size: 0.9rem;">Mejora tu rango de movimiento y liberá tensiones.</p>
+            </div>
+            <div style="max-width: 250px;">
+                <i class="fas fa-heartbeat" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                <h3>Fuerza Core</h3>
+                <p style="font-size: 0.9rem;">Tonificá tu centro, mejorando postura y estabilidad.</p>
+            </div>
+            <div style="max-width: 250px;">
+                <i class="fas fa-wind" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                <h3>Respiración</h3>
+                <p style="font-size: 0.9rem;">Conectá con tu interior y reducí el estrés diario.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="clases" class="section-padding">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h2>Nuestras Clases</h2>
+            <p>Elegí la práctica que mejor se adapte a vos.</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProducts('all')">Todas</button>
+            <button class="filter-btn" onclick="filterProducts('reformer')">Reformer</button>
+            <button class="filter-btn" onclick="filterProducts('mat')">Mat & Yoga</button>
+        </div>
+
+        <div class="products-grid" id="grid">
+            </div>
+    </section>
+
+    <section class="testimonials">
+        <h2>Lo que dicen nuestros alumnos</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Llegué con dolor de espalda crónico y en dos meses me siento otra persona. Las profes son súper dedicadas."</p>
+                <h4>- Camila R.</h4>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"Me encanta que los grupos sean chicos. Te corrigen todo el tiempo y el ambiente es muy relajante."</p>
+                <h4>- Lucas M.</h4>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>"La clase de Yoga Flow de los viernes es mi cable a tierra de la semana. ¡Súper recomendado!"</p>
+                <h4>- Sofía L.</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+        <h2 style="text-align: center; margin-bottom: 40px;">Preguntas Frecuentes</h2>
+        <div class="faq-item">
+            <div class="faq-question"><i class="fas fa-tshirt"></i> ¿Qué ropa necesito llevar?</div>
+            <div class="faq-answer">Ropa cómoda que te permita moverte libremente (calzas, jogging). No usamos zapatillas, entramos con medias (si son antideslizantes, mejor).</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"><i class="far fa-clock"></i> ¿Cuánto duran las clases?</div>
+            <div class="faq-answer">Todas nuestras sesiones duran 50 minutos. Pedimos llegar 5 minutos antes para empezar puntual y relajados.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"><i class="fas fa-calendar-times"></i> ¿Cómo cancelo un turno?</div>
+            <div class="faq-answer">Podés cancelar hasta 4 horas antes sin perder la clase desde la app o por WhatsApp.</div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <span class="footer-logo">Pilates Flow</span>
+        <p><i class="fas fa-map-marker-alt"></i> Av. Principal 1234, Buenos Aires</p>
+        <p><i class="fab fa-whatsapp"></i> 11 1234-5678</p>
+        
+        <div class="footer-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.0168878894544!2d-58.38375908477038!3d-34.60373888045943!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4aa9f0a6da5edb%3A0x11bead4e234e558b!2sObelisco!5e0!3m2!1ses!2sar!4v1620000000000!5m2!1ses!2sar" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        
+        <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.5;">© 2025 Pilates Flow - Todos los derechos reservados.</p>
+    </footer>
+
+    <a href="https://wa.me/541112345678" class="float-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">×</span>
+            <div class="modal-img" id="modal-img-container"></div>
+            <div class="modal-info">
+                <h2 id="modal-title"></h2>
+                <p id="modal-desc" style="margin: 20px 0; color: #666;"></p>
+                <ul id="modal-specs" style="list-style: none; margin-bottom: 30px; font-size: 0.9rem; color: #444;"></ul>
+                <button class="btn-main" id="btn-add-modal">Agendar esta Clase</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h3>Mi Agenda Semanal</h3>
+                <span style="cursor: pointer; font-size: 1.5rem;" onclick="toggleCart()">×</span>
+            </div>
+            <div class="cart-items" id="cart-items-container">
+                <p style="text-align: center; color: #999; margin-top: 50px;">Aún no elegiste clases.</p>
+            </div>
+            <div id="cart-footer">
+                <a href="#" class="btn-whatsapp-checkout" id="wa-checkout-btn">
+                    <i class="fab fa-whatsapp"></i> Confirmar Turnos
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* --- CLASES DISPONIBLES --- */
+        const classes = [
+            {
+                id: 1,
+                category: 'reformer',
+                name: 'Pilates Reformer',
+                // Foto de muestra de Unsplash
+                image: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=1470&auto=format&fit=crop', 
+                desc: 'Entrenamiento personalizado en camas Reformer. Ideal para tonificar sin impacto, mejorar la postura y rehabilitar lesiones.',
+                specs: ['Duración: 50 min', 'Máx. 4 alumnos', 'Todos los niveles', 'Intensidad: Media']
+            },
+            {
+                id: 2,
+                category: 'reformer',
+                name: 'Circuito Funcional',
+                image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1470&auto=format&fit=crop',
+                desc: 'Combinación de Silla, Reformer y elementos. Clase dinámica para ganar resistencia cardiovascular y fuerza.',
+                specs: ['Duración: 50 min', 'Con experiencia previa', 'Intensidad: Alta', 'Quema calórica']
+            },
+            {
+                id: 3,
+                category: 'mat',
+                name: 'Mat Pilates',
+                image: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?q=80&w=1470&auto=format&fit=crop', 
+                desc: 'Pilates clásico en colchoneta. Trabajamos con el peso del cuerpo y elementos pequeños (aros, pelotas).',
+                specs: ['Duración: 50 min', 'Grupos reducidos', 'Enfoque en Control', 'Ideal principiantes']
+            },
+            {
+                id: 4,
+                category: 'mat',
+                name: 'Yoga Flow',
+                image: 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?q=80&w=1469&auto=format&fit=crop', 
+                desc: 'Vinyasa Yoga para conectar la respiración con el movimiento. Mejora la flexibilidad y calma la mente.',
+                specs: ['Duración: 60 min', 'Relajación final', 'Mejora flexibilidad', 'Anti-estrés']
+            }
+        ];
+
+        /* --- LÓGICA DE AGENDA --- */
+        let cart = [];
+
+        function addToCart(id) {
+            const item = classes.find(p => p.id === id);
+            cart.push(item);
+            updateCartUI();
+            toggleCart(); 
+            closeModal(); 
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-count');
+            
+            badge.innerText = cart.length;
+            badge.style.opacity = cart.length > 0 ? '1' : '0';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; margin-top: 50px;">Aún no elegiste clases.</p>';
+                document.getElementById('wa-checkout-btn').style.opacity = '0.5';
+                document.getElementById('wa-checkout-btn').style.pointerEvents = 'none';
+            } else {
+                let html = '';
+                cart.forEach((item, index) => {
+                    html += `
+                        <div class="cart-item">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <img src="${item.image}" style="width:40px; height:40px; object-fit:cover; border-radius:50%;">
+                                <b>${item.name}</b>
+                            </div>
+                            <span class="remove-item" onclick="removeFromCart(${index})"><i class="fas fa-times"></i></span>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+                
+                // Mensaje de WhatsApp personalizado para turnos
+                const phone = '541112345678'; // ¡CAMBIÁ ESTO POR TU NÚMERO REAL!
+                let msg = "Hola Pilates Flow! 👋 Quisiera consultar disponibilidad para agendar:%0A";
+                cart.forEach(item => msg += `- ${item.name}%0A`);
+                msg += "%0A¿Qué horarios tienen disponibles?";
+                
+                const btn = document.getElementById('wa-checkout-btn');
+                btn.href = `https://wa.me/${phone}?text=${msg}`;
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'all';
+            }
+        }
+
+        function toggleCart() {
+            const overlay = document.getElementById('cart-overlay');
+            overlay.classList.toggle('open');
+            overlay.onclick = function(e) { if(e.target === overlay) overlay.classList.remove('open'); }
+        }
+
+        /* --- RENDERIZADO --- */
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' ? classes : classes.filter(p => p.category === filter);
+
+            filtered.forEach((p, index) => {
+                const card = document.createElement('div');
+                card.className = 'product-card visible';
+                
+                card.innerHTML = `
+                    <div class="card-img-wrapper" onclick="openModal(${p.id})">
+                        <img src="${p.image}" alt="${p.name}">
+                    </div>
+                    <div class="card-info">
+                        <h3 style="font-family:'Playfair Display'">${p.name}</h3>
+                        <p class="card-price" style="color:#777; font-size:0.8rem;">Ver info</p>
+                        <button class="btn-add-cart" onclick="addToCart(${p.id})">Agendar Clase</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts(cat) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProducts(cat);
+        }
+
+        function openModal(id) {
+            const p = classes.find(prod => prod.id === id);
+            document.getElementById('modal-title').innerText = p.name;
+            document.getElementById('modal-desc').innerText = p.desc;
+            document.getElementById('modal-img-container').innerHTML = `<img src="${p.image}">`;
+            
+            let specsHtml = '';
+            p.specs.forEach(s => specsHtml += `<li><i class="fas fa-leaf" style="color:var(--primary); margin-right:10px;"></i> ${s}</li>`);
+            document.getElementById('modal-specs').innerHTML = specsHtml;
+            
+            const btn = document.getElementById('btn-add-modal');
+            btn.onclick = () => addToCart(p.id);
+
+            document.getElementById('product-modal').classList.add('active');
+        }
+
+        function closeModal() { document.getElementById('product-modal').classList.remove('active'); }
+
+        function scrollToSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+
+        renderProducts();
+    </script>
+</body>
+</html>
